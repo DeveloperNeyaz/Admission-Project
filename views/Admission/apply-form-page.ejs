@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Universal Course Application Form</title>
+    <style>
+      /* Reset basic styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f4f6f9;
+        color: #333333;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* Navbar Layout */
+      .navbar {
+        background-color: #ffffff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .navbar-brand {
+        font-size: 22px;
+        font-weight: bold;
+        color: #4a90e2;
+        text-decoration: none;
+      }
+
+      .navbar-links {
+        display: flex;
+        align-items: center;
+        list-style: none;
+        gap: 25px;
+      }
+
+      .navbar-links a {
+        text-decoration: none;
+        color: #555555;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .navbar-links a:hover,
+      .navbar-links a.active {
+        color: #4a90e2;
+      }
+
+      .btn-logout {
+        background-color: #f87171;
+        color: white !important;
+        padding: 8px 16px;
+        border-radius: 6px;
+        transition: background-color 0.3s ease !important;
+      }
+
+      .btn-logout:hover {
+        background-color: #ef4444;
+      }
+
+      /* Form Page Wrapper */
+      .form-wrapper {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+      }
+
+      /* Application Card Container */
+      .form-card {
+        background-color: #ffffff;
+        width: 100%;
+        max-width: 700px;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e2e8f0;
+      }
+
+      .form-card h2 {
+        text-align: center;
+        color: #1e293b;
+        margin-bottom: 8px;
+        font-size: 26px;
+      }
+
+      .form-card p {
+        text-align: center;
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 30px;
+      }
+
+      /* Visual Divider Section */
+      .section-divider {
+        font-size: 14px;
+        font-weight: 700;
+        color: #4a90e2;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin: 25px 0 15px 0;
+        border-bottom: 2px solid #f1f5f9;
+        padding-bottom: 6px;
+      }
+
+      /* Layout Grids */
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .full-width {
+        grid-column: span 2;
+      }
+
+      @media (max-width: 600px) {
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .full-width {
+          grid-column: span 1;
+        }
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-group label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 8px;
+      }
+
+      .form-group input,
+      .form-group select {
+        padding: 12px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 14px;
+        outline: none;
+        background-color: #ffffff;
+        transition: border-color 0.2s ease;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus {
+        border-color: #4a90e2;
+      }
+
+      /* Action Buttons */
+      .btn-submit {
+        width: 100%;
+        background-color: #4a90e2;
+        color: white;
+        border: none;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        margin-top: 25px;
+      }
+
+      .btn-submit:hover {
+        background-color: #357abd;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="#" class="navbar-brand">EduPortal</a>
+      <ul class="navbar-links">
+        <li><a href="/home-page">Dashboard</a></li>
+        <li><a href="/course-page">Courses</a></li>
+        <li><a href="/profile-page">Profile</a></li>
+        <li><a href="/list-page">List Page</a></li>
+        <li><a href="/logout" class="btn-logout">Logout</a></li>
+      </ul>
+    </nav>
+
+    <div class="form-wrapper">
+      <main class="form-card">
+        <h2>Universal Admission Form</h2>
+        <p>
+          Please fill in all details accurately to submit your academic
+          application.
+        </p>
+
+        <form action="/apply-form" method="POST" class="form-grid">
+          <div class="section-divider full-width">Program Selection</div>
+
+          <div class="form-group full-width">
+            <label for="selectCourse">Select Course to Apply *</label>
+            <select id="selectCourse" name="selectCourse">
+              <option value="" disabled selected>-- Choose a Course --</option>
+
+              <optgroup label="Technology & Engineering">
+                <option>B.Tech - Computer Science Engineering</option>
+                <option>B.Tech - Artificial Intelligence & ML</option>
+                <option>B.Tech - Cyber Security & Forensics</option>
+                <option>Bachelor of Computer Applications (BCA)</option>
+              </optgroup>
+
+              <optgroup label="Business & Management">
+                <option>Bachelor of Business Admin (BBA)</option>
+                <option>BBA in Business Analytics</option>
+                <option>Bachelor of Commerce (B.Com Hons)</option>
+                <option>Integrated BBA + MBA Program</option>
+              </optgroup>
+
+              <optgroup label="Life Sciences">
+                <option>B.Tech - Biotechnology</option>
+                <option>Bachelor of Pharmacy (B.Pharm)</option>
+                <option>B.Sc in Nursing</option>
+                <option>Bachelor of Physiotherapy (BPT)</option>
+              </optgroup>
+
+              <optgroup label="Creative Arts & Design">
+                <option value="bdes_uiux">
+                  B.Des - UI/UX Interface Design
+                </option>
+                <option value="bdes_fashion">
+                  B.Des - Fashion & Apparel Development
+                </option>
+                <option value="bsc_graphics">
+                  B.Sc in Animation & Visual Graphics
+                </option>
+                <option value="bdes_interior">
+                  B.Des - Interior & Space Layouts
+                </option>
+              </optgroup>
+
+              <optgroup label="Applied Sciences">
+                <option value="bsc_datasci">
+                  B.Sc - Applied Data Sciences
+                </option>
+                <option value="bsc_psych">B.Sc - Cognitive Psychology</option>
+                <option value="bsc_forensic">
+                  B.Sc - Forensic Evidence Analytics
+                </option>
+                <option value="bsc_econ">B.Sc - Quantitative Economics</option>
+              </optgroup>
+            </select>
+            <span style="color: red"><%= valiError.selectCourse %></span>
+          </div>
+
+          <div class="section-divider full-width">Personal Details</div>
+
+          <div class="form-group">
+            <label for="studentEmail">Profile Pic *</label>
+            <input
+              type="file"
+              id="ProfilePic"
+              name="ProfilePic"
+              placeholder="profile pic"
+              value="<%= oldData?.ProfilePic || '' %>"
+            />
+            <!-- <span style="color: red"><%= valiError.ProfilePic %></span> -->
+          </div>
+
+          <div class="form-group">
+            <label for="studentName">Full Name *</label>
+            <input
+              type="text"
+              id="studentName"
+              name="studentName"
+              placeholder="Enter your full name"
+              value="<%= oldData?.studentName || '' %>"
+            />
+            <span style="color: red"><%= valiError.studentName %></span>
+          </div>
+
+          <div class="form-group">
+            <label for="studentEmail">Email Address *</label>
+            <input
+              type="email"
+              id="studentEmail"
+              name="studentEmail"
+              placeholder="name@example.com"
+              value="<%= oldData?.studentEmail || '' %>"
+            />
+            <span style="color: red"><%= valiError.studentEmail %></span>
+          </div>
+
+          <div class="form-group">
+            <label for="studentPhone">Phone Number *</label>
+            <input
+              type="tel"
+              id="studentPhone"
+              name="studentPhone"
+              placeholder="Enter 10 digit number"
+              value="<%= oldData?.studentPhone || '' %>"
+            />
+            <span style="color: red"><%= valiError.studentPhone %></span>
+          </div>
+
+          <div class="form-group">
+            <label for="studentDob">Date of Birth *</label>
+            <input
+              type="date"
+              id="studentDob"
+              name="studentDob"
+              value="<%= oldData?.studentDob || '' %>"
+            />
+            <span style="color: red"><%= valiError.studentDob %></span>
+          </div>
+
+          <div class="section-divider full-width">Academic History</div>
+
+          <div class="form-group">
+            <label for="schoolName">Last Attended Institution/School *</label>
+            <input
+              type="text"
+              id="schoolName"
+              name="schoolName"
+              placeholder="Enter high school name"
+              value="<%= oldData?.schoolName || '' %>"
+            />
+            <span style="color: red"><%= valiError.schoolName %></span>
+          </div>
+
+          <div class="form-group">
+            <label for="marksPercentage"
+              >12th Grade Aggregate Score (%) *</label
+            >
+            <input
+              type="number"
+              id="marksPercentage"
+              name="marksPercentage"
+              min="0"
+              max="100"
+              step="0.01"
+              placeholder="e.g. 85.50"
+              value="<%= oldData?.marksPercentage || ''%>"
+            />
+            <span style="color: red"><%= valiError.marksPercentage %></span>
+          </div>
+
+          <div class="full-width">
+            <button type="submit" class="btn-submit">Submit Application</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </body>
+</html>

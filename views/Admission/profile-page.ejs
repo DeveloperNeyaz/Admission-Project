@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Profile Portal</title>
+    <style>
+      /* Reset basic styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        background-color: #f4f6f9;
+        color: #333333;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Navbar Layout */
+      .navbar {
+        background-color: #ffffff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        width: 100%;
+      }
+
+      .navbar-brand {
+        font-size: 22px;
+        font-weight: bold;
+        color: #4a90e2;
+        text-decoration: none;
+      }
+
+      .navbar-links {
+        display: flex;
+        align-items: center;
+        list-style: none;
+        gap: 25px;
+      }
+
+      .navbar-links a {
+        text-decoration: none;
+        color: #555555;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .navbar-links a:hover,
+      .navbar-links a.active {
+        color: #4a90e2;
+      }
+
+      .btn-logout {
+        background-color: #f87171;
+        color: white !important;
+        padding: 8px 16px;
+        border-radius: 6px;
+        transition: background-color 0.3s ease !important;
+      }
+
+      .btn-logout:hover {
+        background-color: #ef4444;
+      }
+
+      /* Centered Full-Page Container Layout */
+      .profile-container {
+        flex: 1;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+      }
+
+      /* Expanded Centered Card Styling */
+      .profile-sidebar {
+        background-color: #ffffff;
+        border-radius: 12px;
+        padding: 50px 40px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e2e8f0;
+        text-align: center;
+        width: 100%;
+        max-width: 600px; /* Expands the footprint across the page */
+      }
+
+      .avatar-placeholder {
+        width: 130px;
+        height: 130px;
+        background-color: #e0f2fe;
+        color: #0369a1;
+        font-size: 42px;
+        font-weight: bold;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        margin: 0 auto 25px;
+        border: 4px solid #fff;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .profile-sidebar h2 {
+        font-size: 26px;
+        color: #1e293b;
+        margin-bottom: 8px;
+      }
+
+      .profile-sidebar .user-email {
+        font-size: 16px;
+        color: #64748b;
+        margin-bottom: 25px;
+      }
+
+      .status-badge {
+        background-color: #fef3c7;
+        color: #b45309;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 8px 20px;
+        border-radius: 20px;
+        display: inline-block;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 15px;
+      }
+
+      .sidebar-meta {
+        margin-top: 35px;
+        border-top: 1px solid #f1f5f9;
+        padding-top: 25px;
+        text-align: left;
+        width: 100%;
+      }
+
+      .meta-item {
+        display: flex;
+        justify-content: space-between;
+        font-size: 15px;
+        margin-bottom: 14px;
+        color: #475569;
+        padding: 4px 0;
+      }
+
+      .meta-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .meta-item strong {
+        color: #1e293b;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="#" class="navbar-brand">EduPortal</a>
+      <ul class="navbar-links">
+        <li><a href="/home-page">Dashboard</a></li>
+        <li><a href="/course-page">Courses</a></li>
+        <li><a href="/profile-page" class="active">Profile</a></li>
+        <li><a href="/list-page">List Page</a></li>
+        <li><a href="/logout" class="btn-logout">Logout</a></li>
+      </ul>
+    </nav>
+
+    <div class="profile-container">
+      <main class="profile-sidebar">
+        <div class="avatar-placeholder">U</div>
+        <h2>User Account</h2>
+        <p class="user-email">UserEmail@example.com</p>
+        <span class="status-badge">Application Status: Under Review</span>
+
+        <div class="sidebar-meta">
+          <div class="meta-item">
+            <span>Applicant ID:</span> <strong>#ADM-2026-8942</strong>
+          </div>
+          <div class="meta-item">
+            <span>Registered On:</span> <strong>June 12, 2026</strong>
+          </div>
+          <div class="meta-item">
+            <span>Documents Verified:</span> <strong>2 / 3 Completed</strong>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

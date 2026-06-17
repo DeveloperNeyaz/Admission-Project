@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Portal</title>
+    <style>
+      /* Reset basic margins and settings */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f4f6f9;
+        color: #333333;
+      }
+
+      /* Top Navbar Styling */
+      .navbar {
+        background-color: #ffffff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+
+      .navbar-brand {
+        font-size: 22px;
+        font-weight: bold;
+        color: #4a90e2;
+        text-decoration: none;
+      }
+
+      .navbar-links {
+        display: flex;
+        align-items: center;
+        list-style: none;
+        gap: 25px;
+      }
+
+      .navbar-links a {
+        text-decoration: none;
+        color: #555555;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .navbar-links a:hover {
+        color: #4a90e2;
+      }
+
+      /* Logout Button Custom Design */
+      .btn-logout {
+        background-color: #f87171;
+        color: white !important;
+        padding: 8px 16px;
+        border-radius: 6px;
+        transition: background-color 0.3s ease !important;
+      }
+
+      .btn-logout:hover {
+        background-color: #ef4444;
+      }
+
+      /* Main Content Container */
+      .main-container {
+        max-width: 800px;
+        margin: 60px auto;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .welcome-box {
+        background-color: #ffffff;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+
+      .welcome-box h1 {
+        color: #1e293b;
+        margin-bottom: 12px;
+        font-size: 28px;
+      }
+
+      .welcome-box p {
+        color: #666666;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="#" class="navbar-brand">EduPortal</a>
+
+      <ul class="navbar-links">
+        <li><a href="/home-page">Dashboard</a></li>
+        <li><a href="/course-page">Courses</a></li>
+        <li><a href="/profile-page">Profile</a></li>
+        <li><a href="/list-page">List Page</a></li>
+        <li><a href="/logout" class="btn-logout">Logout</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-container">
+      <div class="welcome-box">
+        <h1>Welcome to the Home Page!</h1>
+        <p>
+          You have successfully logged into your secure dashboard portal. Use
+          the navigation bar above to browse available courses, manage account
+          variables, or safely sign out of your session.
+        </p>
+      </div>
+    </main>
+  </body>
+</html>

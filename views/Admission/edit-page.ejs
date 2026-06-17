@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit/Update Application</title>
+    <style>
+      /* Reset basic styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f4f6f9;
+        color: #333333;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* Navbar Layout */
+      .navbar {
+        background-color: #ffffff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        width: 100%;
+      }
+
+      .navbar-brand {
+        font-size: 22px;
+        font-weight: bold;
+        color: #4a90e2;
+        text-decoration: none;
+      }
+
+      .navbar-links {
+        display: flex;
+        align-items: center;
+        list-style: none;
+        gap: 25px;
+      }
+
+      .navbar-links a {
+        text-decoration: none;
+        color: #555555;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .navbar-links a:hover,
+      .navbar-links a.active {
+        color: #4a90e2;
+      }
+
+      .btn-logout {
+        background-color: #f87171;
+        color: white !important;
+        padding: 8px 16px;
+        border-radius: 6px;
+        transition: background-color 0.3s ease !important;
+      }
+
+      .btn-logout:hover {
+        background-color: #ef4444;
+      }
+
+      /* Form Page Layout Container */
+      .form-wrapper {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+      }
+
+      .form-card {
+        background-color: #ffffff;
+        width: 100%;
+        max-width: 700px;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e2e8f0;
+      }
+
+      .form-card h1 {
+        text-align: center;
+        color: #1e293b;
+        margin-bottom: 25px;
+        font-size: 26px;
+      }
+
+      /* Layout Forms Grid */
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .full-width {
+        grid-column: span 2;
+      }
+
+      @media (max-width: 600px) {
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .full-width {
+          grid-column: span 1;
+        }
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-group label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 8px;
+      }
+
+      .form-group input {
+        padding: 12px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 14px;
+        outline: none;
+        background-color: #ffffff;
+        transition: border-color 0.2s ease;
+      }
+
+      .form-group input:focus {
+        border-color: #4a90e2;
+      }
+
+      /* Profile Image Section Styling */
+      .image-preview-box {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background-color: #f8fafc;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px dashed #cbd5e1;
+      }
+
+      .current-photo {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #4a90e2;
+        background-color: #e2e8f0;
+      }
+
+      .file-input-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex: 1;
+      }
+
+      /* Submit Button styling */
+      .btn-update {
+        width: 100%;
+        background-color: #4a90e2;
+        color: white;
+        border: none;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        margin-top: 15px;
+      }
+
+      .btn-update:hover {
+        background-color: #357abd;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="#" class="navbar-brand">EduPortal</a>
+      <ul class="navbar-links">
+        <li><a href="/home-page">Dashboard</a></li>
+        <li><a href="/course-page">Courses</a></li>
+        <li><a href="/profile-page">Profile</a></li>
+        <li><a href="/list-page">List Page</a></li>
+        <li><a href="/logout" class="btn-logout">Logout</a></li>
+      </ul>
+    </nav>
+
+    <div class="form-wrapper">
+      <main class="form-card">
+        <h1>Edit/Update Application Data</h1>
+
+        <form action="/update/<%= edit1._id %>" method="POST" enctype="multipart/form-data" class="form-grid">
+          
+          <div class="form-group full-width">
+            <label for="selectCourse">Selected Course</label>
+            <input type="text" id="selectCourse" name="selectCourse" value="<%= edit1.selectCourse %>" required />
+          </div>
+
+          <div class="form-group full-width">
+            <label>Profile Picture</label>
+            <div class="image-preview-box">
+              <% if(edit1.ProfilePic) { %>
+                <img src="/uploads/<%= edit1.ProfilePic %>" alt="Current Profile" class="current-photo" />
+              <% } else { %>
+                <div class="current-photo" style="display: flex; justify-content: center; align-items: center; font-weight: bold; color: #64748b; font-size: 12px; text-align: center; background: #e2e8f0;">No Image</div>
+              <% } %>
+              <div class="file-input-wrapper">
+                <input type="file" id="ProfilePic" name="ProfilePic" />
+                <span style="font-size: 12px; color: #64748b;">Leave empty to keep the current profile image</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="studentName">Student Full Name</label>
+            <input type="text" id="studentName" name="studentName" value="<%= edit1.studentName %>" required />
+          </div>
+
+          <div class="form-group">
+            <label for="studentEmail">Student Email Id</label>
+            <input type="email" id="studentEmail" name="studentEmail" value="<%= edit1.studentEmail %>" required />
+          </div>
+
+          <div class="form-group">
+            <label for="studentPhone">Student Phone No.</label>
+            <input type="text" id="studentPhone" name="studentPhone" value="<%= edit1.studentPhone %>" required />
+          </div>
+
+          <div class="form-group">
+            <label for="studentDob">Student Date Of Birth</label>
+            <input type="text" id="studentDob" name="studentDob" value="<%= edit1.studentDob %>" required />
+          </div>
+
+          <div class="form-group">
+            <label for="schoolName">Last Attended Institution/School</label>
+            <input type="text" id="schoolName" name="schoolName" value="<%= edit1.schoolName %>" required />
+          </div>
+
+          <div class="form-group">
+            <label for="marksPercentage">12th Grade Score (%)</label>
+            <input type="text" id="marksPercentage" name="marksPercentage" value="<%= edit1.marksPercentage %>" required />
+          </div>
+
+          <div class="full-width">
+            <button type="submit" class="btn-update">Update Application</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admission Applications List</title>
+    <style>
+      /* Reset basic styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f4f6f9;
+        color: #333333;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* Navbar Layout */
+      .navbar {
+        background-color: #ffffff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        width: 100%;
+      }
+
+      .navbar-brand {
+        font-size: 22px;
+        font-weight: bold;
+        color: #4a90e2;
+        text-decoration: none;
+      }
+
+      .navbar-links {
+        display: flex;
+        align-items: center;
+        list-style: none;
+        gap: 25px;
+      }
+
+      .navbar-links a {
+        text-decoration: none;
+        color: #555555;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .navbar-links a:hover,
+      .navbar-links a.active {
+        color: #4a90e2;
+      }
+
+      .btn-logout {
+        background-color: #f87171;
+        color: white !important;
+        padding: 8px 16px;
+        border-radius: 6px;
+        transition: background-color 0.3s ease !important;
+      }
+
+      .btn-logout:hover {
+        background-color: #ef4444;
+      }
+
+      /* Main Content Layout Wrapper */
+      .list-container {
+        max-width: 1300px;
+        width: 100%;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      .list-container h1 {
+        color: #1e293b;
+        font-size: 26px;
+        margin-bottom: 20px;
+      }
+
+      /* Styled Responsive Table Wrapper */
+      .table-responsive {
+        width: 100%;
+        background-color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+        border: 1px solid #e2e8f0;
+        overflow-x: auto;
+        margin-bottom: 30px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 14px;
+      }
+
+      th {
+        background-color: #f8fafc;
+        color: #475569;
+        font-weight: 600;
+        padding: 16px;
+        border-bottom: 2px solid #e2e8f0;
+        white-space: nowrap;
+      }
+
+      td {
+        padding: 14px 16px;
+        border-bottom: 1px solid #f1f5f9;
+        color: #334155;
+        vertical-align: middle;
+      }
+
+      tr:hover td {
+        background-color: #f8fafc;
+      }
+
+      /* Profile Thumbnail Styling */
+      .table-avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #e2e8f0;
+        display: block;
+      }
+
+      /* Operational Action Text Links */
+      .btn-action-edit {
+        color: #4a90e2;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .btn-action-edit:hover {
+        text-decoration: underline;
+      }
+
+      .btn-action-delete {
+        color: #ef4444;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .btn-action-delete:hover {
+        text-decoration: underline;
+      }
+
+      /* Styled Pagination Nav Row */
+      .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        list-style: none;
+        gap: 8px;
+        margin-top: 20px;
+      }
+
+      .pagination li a {
+        display: block;
+        padding: 8px 14px;
+        color: #475569;
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+      }
+
+      .pagination li a:hover {
+        border-color: #4a90e2;
+        color: #4a90e2;
+      }
+
+      .pagination li.active a {
+        background-color: #4a90e2;
+        color: #ffffff;
+        border-color: #4a90e2;
+        pointer-events: none;
+      }
+
+      .pagination li.disabled a, 
+      .pagination li.disable a {
+        color: #cbd5e1;
+        background-color: #f8fafc;
+        border-color: #e2e8f0;
+        pointer-events: none;
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="#" class="navbar-brand">EduPortal</a>
+      <ul class="navbar-links">
+        <li><a href="/home-page">Dashboard</a></li>
+        <li><a href="/course-page">Courses</a></li>
+        <li><a href="/profile-page">Profile</a></li>
+        <li><a href="/list-page" class="active">List Page</a></li>
+        <li><a href="/logout" class="btn-logout">Logout</a></li>
+      </ul>
+    </nav>
+
+    <div class="list-container">
+      <h1>Application Records List</h1>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Sr No.</th>
+              <th>Course Name</th>
+              <th>Profile Pic</th>
+              <th>Name</th>
+              <th>Email Id</th>
+              <th>Phone No.</th>
+              <th>Date Of Birth</th>
+              <th>School/College Name</th>
+              <th>Marks</th>
+              <th>Update</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% list1.forEach((list2, srNum) => { %>
+            <tr>
+              <td><%= srNum + 1 %></td>
+              <td><%= list2.selectCourse %></td>
+              <td>
+                <% if(list2.ProfilePic) { %>
+                  <img src="/uploads/<%= list2.ProfilePic %>" alt="Profile" class="table-avatar" />
+                <% } else { %>
+                  <div class="table-avatar" style="background-color: #e0f2fe; color: #0369a1; display:flex; justify-content:center; align-items:center; font-weight:bold; font-size:14px;">
+                    <%= list2.studentName ? list2.studentName.charAt(0).toUpperCase() : 'U' %>
+                  </div>
+                <% } %>
+              </td>
+              <td><strong><%= list2.studentName %></strong></td>
+              <td><%= list2.studentEmail %></td>
+              <td><%= list2.studentPhone %></td>
+              <td><%= list2.studentDob %></td>
+              <td><%= list2.schoolName %></td>
+              <td><%= list2.marksPercentage %>%</td>
+              <td>
+                <a href="/edit-page/<%= list2._id %>" class="btn-action-edit">Edit/Update</a>
+              </td>
+              <td>
+                <a href="/deleet/<%= list2._id %>" class="btn-action-delete">Delete</a>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <!--Prev Page-->
+      <ul class="pagination">
+        <li class="<%= currentPage === 1 ? 'disabled' : '' %>">
+          <a href="/list-page?page=<%= currentPage > 1 ? currentPage - 1 : 1 %>">« Prev</a>
+        </li>
+
+        <!--Page Number-->
+        <% for(let i = 1; i <= totalPages; i++) { %>
+        <li class="<%= currentPage === i ? 'active' : '' %>">
+          <a href="/list-page?page=<%= i %>"><%= i %></a>
+        </li>
+        <% } %>
+
+        <!--Next-->
+        <li class="<%= currentPage === totalPages ? 'disable' : '' %>">
+          <a href="/list-page?page=<%= currentPage < totalPages ? currentPage + 1 : totalPages %>">Next »</a>
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>
